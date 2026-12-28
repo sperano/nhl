@@ -175,6 +175,19 @@ pub fn format_optional<T: Display>(value: Option<T>) -> String {
     value.map_or_else(|| MISSING_STAT.to_string(), |v| v.to_string())
 }
 
+/// Converts the API's 0–1 faceoff fraction to a percentage.
+const FRACTION_TO_PERCENT: f64 = 100.0;
+
+/// Format a 0–1 faceoff win fraction as a one-decimal percentage (`0.55` ->
+/// `55.0`). An absent or zero fraction (no faceoffs taken) shows
+/// [`MISSING_STAT`].
+pub fn format_faceoff_pct(fraction: Option<f64>) -> String {
+    match fraction {
+        Some(f) if f > 0.0 => format!("{:.1}", f * FRACTION_TO_PERCENT),
+        _ => MISSING_STAT.to_string(),
+    }
+}
+
 #[cfg(test)]
 #[path = "formatting_tests.rs"]
 mod tests;

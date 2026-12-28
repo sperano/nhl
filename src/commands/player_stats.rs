@@ -1,7 +1,7 @@
 use crate::commands::parse_game_date;
 use crate::config::Config;
 use crate::data_provider::NHLDataProvider;
-use crate::formatting::BoxChars;
+use crate::formatting::{format_faceoff_pct, BoxChars};
 use anyhow::{bail, Context, Result};
 use chrono::Datelike;
 use nhl_api::{
@@ -350,12 +350,12 @@ fn format_skater_stats_table_with_boxscore(
     let mut output = String::new();
 
     output.push_str(&format!(
-        "{:>2} {:>2} {:>2} {:>3} {:>3} {:>3} {:>3} {:>3} {:>3} {:>4} {:>2} {:>2} {:>6}\n",
+        "{:>2} {:>2} {:>2} {:>3} {:>3} {:>3} {:>3} {:>3} {:>3} {:>5} {:>2} {:>2} {:>6}\n",
         "G", "A", "P", "+/-", "PIM", "SOG", "PPP", "HIT", "BLK", "FO%", "GV", "TK", "TOI"
     ));
-    output.push_str(&format!("{}\n", box_chars.horizontal.repeat(52)));
+    output.push_str(&format!("{}\n", box_chars.horizontal.repeat(53)));
     output.push_str(&format!(
-        "{:>2} {:>2} {:>2} {:>3} {:>3} {:>3} {:>3} {:>3} {:>3} {:>4.0} {:>2} {:>2} {:>6}\n",
+        "{:>2} {:>2} {:>2} {:>3} {:>3} {:>3} {:>3} {:>3} {:>3} {:>5} {:>2} {:>2} {:>6}\n",
         log.goals,
         log.assists,
         log.points,
@@ -365,7 +365,7 @@ fn format_skater_stats_table_with_boxscore(
         log.power_play_points,
         bs.hits,
         bs.blocked_shots,
-        bs.faceoff_winning_pctg,
+        format_faceoff_pct(Some(bs.faceoff_winning_pctg)),
         bs.giveaways,
         bs.takeaways,
         log.toi

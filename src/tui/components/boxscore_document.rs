@@ -7,7 +7,7 @@ use nhl_api::{Boxscore, GoalieStats, SkaterStats};
 
 use super::table::TableWidget;
 use crate::config::RenderContext;
-use crate::formatting::format_optional;
+use crate::formatting::{format_faceoff_pct, format_optional};
 use crate::tui::component::{Component, Element, ElementWidget};
 use crate::tui::document::{
     render_document_widget, Document, DocumentBuilder, DocumentElement, DocumentWidgetParams,
@@ -290,11 +290,7 @@ fn skater_possession_columns() -> Vec<ColumnDef<SkaterStats>> {
             CellValue::Text(s.pim.to_string())
         }),
         ColumnDef::new("FO%", 5, Alignment::Right, |s: &SkaterStats| {
-            if s.faceoff_winning_pctg > 0.0 {
-                CellValue::Text(format!("{:.1}", s.faceoff_winning_pctg * 100.0))
-            } else {
-                CellValue::Text("-".to_string())
-            }
+            CellValue::Text(format_faceoff_pct(Some(s.faceoff_winning_pctg)))
         }),
         ColumnDef::new("SH", 3, Alignment::Right, |s: &SkaterStats| {
             CellValue::Text(s.shifts.to_string())
