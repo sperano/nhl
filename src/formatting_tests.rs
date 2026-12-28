@@ -75,3 +75,28 @@ fn test_format_optional_present_value_uses_display() {
 fn test_format_optional_absent_value_uses_placeholder() {
     assert_eq!(format_optional(None::<i32>), MISSING_STAT);
 }
+
+#[test]
+fn test_format_faceoff_pct_converts_fraction_to_percentage() {
+    assert_eq!(format_faceoff_pct(Some(0.55)), "55.0");
+}
+
+#[test]
+fn test_format_faceoff_pct_keeps_one_decimal() {
+    assert_eq!(format_faceoff_pct(Some(0.4762)), "47.6");
+}
+
+#[test]
+fn test_format_faceoff_pct_full_fraction_is_one_hundred() {
+    assert_eq!(format_faceoff_pct(Some(1.0)), "100.0");
+}
+
+#[test]
+fn test_format_faceoff_pct_zero_shows_missing_stat() {
+    assert_eq!(format_faceoff_pct(Some(0.0)), MISSING_STAT);
+}
+
+#[test]
+fn test_format_faceoff_pct_none_shows_missing_stat() {
+    assert_eq!(format_faceoff_pct(None), MISSING_STAT);
+}

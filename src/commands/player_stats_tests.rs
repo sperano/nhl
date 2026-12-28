@@ -1,5 +1,6 @@
 use super::*;
 use crate::dev::mock_client::MockClient;
+use crate::formatting::MISSING_STAT;
 use chrono::NaiveDate;
 use nhl_api::{GoalieGameLog, HomeRoad, Position};
 
@@ -185,6 +186,50 @@ fn test_format_skater_stats_table_with_boxscore_includes_hits_and_blocks() {
     // Values row should carry through the hits/blocked_shots from the boxscore stats
     let value_line = table.lines().nth(2).expect("value row present");
     assert!(value_line.contains(&bs.hits.to_string()));
+}
+
+/// Returns the FO% cell of the boxscore table's value row, read at the
+/// header's column so the check also covers alignment.
+fn faceoff_cell(table: &str) -> String {
+    let mut lines = table.lines();
+    let header = lines.next().expect("header row present");
+    let values = lines.nth(1).expect("value row present");
+    let end = header.find("FO%").expect("FO% header present") + "FO%".len();
+    let start = header[..end - "FO%".len()].trim_end().len();
+    values[start..end].trim().to_string()
+}
+
+#[test]
+fn test_format_skater_stats_table_with_boxscore_shows_faceoff_percentage() {
+    let log = sample_game_log(HomeRoad::Home, Some(2));
+    let bs = sample_boxscore_skater();
+    let table = format_skater_stats_table(&log, Some(&bs), &BoxChars::unicode());
+
+    assert_eq!(faceoff_cell(&table), "60.0");
+}
+
+#[test]
+fn test_format_skater_stats_table_with_boxscore_full_faceoff_rate_fits_column() {
+    let log = sample_game_log(HomeRoad::Home, Some(2));
+    let bs = SkaterStats {
+        faceoff_winning_pctg: 1.0,
+        ..sample_boxscore_skater()
+    };
+    let table = format_skater_stats_table(&log, Some(&bs), &BoxChars::unicode());
+
+    assert_eq!(faceoff_cell(&table), "100.0");
+}
+
+#[test]
+fn test_format_skater_stats_table_with_boxscore_no_faceoffs_shows_dash() {
+    let log = sample_game_log(HomeRoad::Home, Some(2));
+    let bs = SkaterStats {
+        faceoff_winning_pctg: 0.0,
+        ..sample_boxscore_skater()
+    };
+    let table = format_skater_stats_table(&log, Some(&bs), &BoxChars::unicode());
+
+    assert_eq!(faceoff_cell(&table), MISSING_STAT);
 }
 
 #[test]
