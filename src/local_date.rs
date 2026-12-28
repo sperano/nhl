@@ -12,7 +12,7 @@ pub fn today() -> GameDate {
 }
 
 /// The calendar date of `now` in its own time zone.
-fn game_date_at<Tz: TimeZone>(now: DateTime<Tz>) -> GameDate {
+pub(crate) fn game_date_at<Tz: TimeZone>(now: DateTime<Tz>) -> GameDate {
     GameDate::Date(now.date_naive())
 }
 
