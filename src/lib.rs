@@ -5,6 +5,7 @@ pub mod config;
 pub mod data_provider;
 pub mod formatting;
 pub mod layout_constants;
+pub mod local_date;
 pub mod team_abbrev;
 pub mod tui;
 

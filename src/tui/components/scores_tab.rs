@@ -7,6 +7,7 @@ use nhl_api::{DailySchedule, GameDate, GameMatchup};
 use crate::commands::scores_format::PeriodScores;
 use crate::component_message_impl;
 use crate::config::RenderContext;
+use crate::local_date;
 use crate::tui::action::Action;
 use crate::tui::component::{Component, Effect, Element, ElementWidget};
 use crate::tui::document::{DocumentView, FocusableId};
@@ -38,7 +39,7 @@ impl Default for ScoresTabState {
     fn default() -> Self {
         Self {
             selected_date_index: DATE_WINDOW_SIZE / 2, // Middle of the date window
-            game_date: GameDate::today(),
+            game_date: local_date::today(),
             doc_nav: DocumentNavState::default(),
         }
     }

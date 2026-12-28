@@ -15,6 +15,8 @@ use nhl_api::{
     SkaterGameLog, SkaterStats, Standing, TeamPlayerStats, ZoneCode,
 };
 
+use crate::local_date;
+
 /// Create mock standings data - reusing the test data structure
 pub fn create_mock_standings() -> Vec<Standing> {
     crate::tui::testing::create_test_standings()
@@ -22,7 +24,7 @@ pub fn create_mock_standings() -> Vec<Standing> {
 
 /// Create mock daily schedule with games in various states
 pub fn create_mock_schedule(date: Option<GameDate>) -> DailySchedule {
-    let date = date.unwrap_or_else(GameDate::today);
+    let date = date.unwrap_or_else(local_date::today);
     let date_string = date.to_api_string();
 
     let games = vec![
