@@ -11,6 +11,8 @@ use anyhow::{Context, Result};
 use chrono::{DateTime, Local, NaiveDate};
 use nhl_api::GameDate;
 
+use crate::local_date;
+
 /// Parse optional date string to GameDate, defaulting to today
 ///
 /// Accepts dates in YYYY-MM-DD format. If no date is provided, returns today's date.
@@ -21,7 +23,7 @@ pub fn parse_game_date(date: Option<String>) -> Result<GameDate> {
             .with_context(|| format!("Invalid date format '{}'. Use YYYY-MM-DD", date_str))?;
         Ok(GameDate::Date(parsed_date))
     } else {
-        Ok(GameDate::today())
+        Ok(local_date::today())
     }
 }
 

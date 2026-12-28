@@ -6,6 +6,7 @@ use nhl_api::{Boxscore, ClubStats, DailySchedule, GameDate, GameMatchup, PlayerL
 
 use crate::commands::scores_format::PeriodScores;
 use crate::config::Config;
+use crate::local_date;
 
 use super::document_nav::DocumentNavState;
 use super::types::{StackedDocument, Tab};
@@ -140,7 +141,7 @@ pub struct ScoresUiState {
 impl Default for ScoresUiState {
     fn default() -> Self {
         Self {
-            game_date: GameDate::today(),
+            game_date: local_date::today(),
         }
     }
 }
